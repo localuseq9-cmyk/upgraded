@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Child Quiz Game</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    margin-top: 20px;
+}
+
+.page {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    margin: 10px auto;
+    padding: 15px;
+    width: 80%;
+    max-width: 300px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.big {
+    transform: scale(1.3);
+    background: lightgreen;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #333;
+    color: white;
+    font-size: 16px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Child Quiz Game</h1>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h2>Which child is best?</h2>
+    <div class="card" onclick="check(1,1)">Huzaifa</div>
+    <div class="card" onclick="check(1,2)">Noor</div>
+    <div class="card" onclick="check(1,3)">Hassaan</div>
+    <div class="card" onclick="check(1,4)">Hamza</div>
+    <div class="card" onclick="check(1,5)">Hashir</div>
+    <button id="next1" onclick="nextPage(2)">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h2>Who is more responsible?</h2>
+    <div class="card" onclick="check(2,1)">Huzaifa</div>
+    <div class="card" onclick="check(2,2)">Noor</div>
+    <div class="card" onclick="check(2,3)">Hassaan</div>
+    <div class="card" onclick="check(2,4)">Hamza</div>
+    <div class="card" onclick="check(2,5)">Hashir</div>
+    <button id="next2" onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <h2>Who is more handsome?</h2>
+    <div class="card" onclick="check(3,1)">Huzaifa</div>
+    <div class="card" onclick="check(3,2)">Noor</div>
+    <div class="card" onclick="check(3,3)">Hassaan</div>
+    <div class="card" onclick="check(3,4)">Hamza</div>
+    <div class="card" onclick="check(3,5)">Hashir</div>
+    <button id="next3" onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+    <h2>Who is more careless?</h2>
+    <div class="card" onclick="check(4,1)">Huzaifa</div>
+    <div class="card" onclick="check(4,2)">Noor</div>
+    <div class="card" onclick="check(4,3)">Hassaan</div>
+    <div class="card" onclick="check(4,4)">Hamza</div>
+    <div class="card" onclick="check(4,5)">Hashir</div>
+    <button id="next4" onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+    <h2>Who is most crying person?</h2>
+    <div class="card" onclick="check(5,1)">Huzaifa</div>
+    <div class="card" onclick="check(5,2)">Noor</div>
+    <div class="card" onclick="check(5,3)">Hassaan</div>
+    <div class="card" onclick="check(5,4)">Hamza</div>
+    <div class="card" onclick="check(5,5)">Hashir</div>
+
+    <h2 id="done" style="display:none;color:white;">🎉 Game Completed!</h2>
+</div>
+
+<script>
+function check(page, choice) {
+    let cards = document.querySelectorAll("#page" + page + " .card");
+    let nextBtn = document.getElementById("next" + page);
+
+    let correctAnswer;
+
+    // answers
+    if (page === 1 || page === 2 || page === 3) correctAnswer = 1;
+    else if (page === 4) correctAnswer = 3;
+    else if (page === 5) correctAnswer = 5;
+
+    if (choice === correctAnswer) {
+        // correct → highlight
+        cards[choice - 1].classList.add("big");
+
+        if (nextBtn) nextBtn.style.display = "inline-block";
+
+        if (page === 5) {
+            document.getElementById("done").style.display = "block";
+        }
+
+    } else {
+        // wrong → remove clicked option
+        cards[choice - 1].style.display = "none";
+    }
+}
+
+function nextPage(page) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + page).classList.add("active");
+}
+</script>
+
+</body>
+</html>
